@@ -275,12 +275,22 @@ select {
   justify-content: space-between;
 }
 
-.why-workbridge-header {
+.why-workbridge-text,
+.image-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.why-workbridge .section-title {
+  width: 100%;
+}
+
+.section-header {
   font-size: 16px;
   color: #E64E37;
 }
 
-.why-workbridge-title {
+.section-title {
   font-size: 48px;
   margin-top: 8px;
   margin-bottom: 16px;
@@ -288,7 +298,7 @@ select {
   font-family: 'Bree serif', sans-serif;
 }
 
-.why-workbridge-title span {
+.section-title span {
   color: #E64E37;
   line-height: 1.15;
 }
@@ -296,27 +306,48 @@ select {
 .why-workbridge-description {
   font-size: 16px;
   margin-top: 16px;
-  width: 420px;
+  width: 100%;
+  max-width: 420px;
   line-height: 1.15;
   margin-bottom: 16px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .why-workbridge-content {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    gap: 48px;
   }
-  
-  .why-workbridge-title {
+
+  .why-workbridge-text {
+    width: 100%;
+  }
+
+  .image-wrapper {
+    align-self: center;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .why-workbridge .section-title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .why-workbridge {
+    padding: 56px 20px;
+  }
+
+  .why-workbridge .section-title {
     font-size: 32px;
     text-align: center;
-    width: auto;
   }
-  
+
   .why-workbridge-description {
     font-size: 14px;
     text-align: center;
-    width: auto;
+    max-width: none;
   }
 }
 
@@ -380,7 +411,7 @@ select {
 .experience-badge {
   position: absolute;
   top: -50px;
-  left: 10;
+  left: 0;
   width: 212px;
   height: 180px;
   padding: 16px;
@@ -427,4 +458,180 @@ select {
   width: 100%;
   height: auto;
   display: block;
+}
+
+
+.view-services{
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #E64E37;
+  text-decoration: none;
+}
+
+.service-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  margin-top: 20px;
+  background-color: #fff;
+  width: 504px;
+  padding: 20px;
+  height: 83px;
+  cursor: pointer;
+  font-family: 'bree serif', sans-serif;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.service-item span{
+  color: #E64E37;
+}
+
+.service-list h4 {
+  font-size: 24px;
+  transition: color 0.3s ease, font-size 0.3s ease;
+  
+}
+
+.service-list:hover h4 {
+  color: #E64E37;
+  transition: color 0.3s ease;
+  font-size: 32px;
+}
+.service-list p {
+  font-size: 18px;
+  transition: color 0.3s ease, font-size 0.3s ease;
+  
+}
+
+.service-list:hover p {
+  color: #fff;
+  transition: color 0.3s ease, font-size 0.3s ease;
+  font-size: 18px;
+}
+
+.service-list:hover {
+  background-color: #000000;
+  color: #fff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.services-left > p{
+  width: 540px;
+  font-size: 16px;
+  
+  
+}
+.services{
+  display: flex;  
+  justify-content: space-between;
+  padding: 80px 40px;
+  
+}
+
+
+.services-description{
+  font-size: 16px;
+  margin-top: 16px;
+  width: 480px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1100px) {
+  .services {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .services-left,
+  .services-right {
+    width: 100%;
+  }
+
+  .services-left > p,
+  .services-description,
+  .services .section-title {
+    width: 100%;
+  }
+
+  .services-left svg {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .service-list {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .services {
+    padding: 56px 20px;
+  }
+
+  .services .section-title {
+    font-size: 32px;
+  }
+
+  .services-description {
+    max-width: 100%;
+  }
+
+  .services-left svg {
+    max-width: 340px;
+    margin-bottom: 24px;
+  }
+
+  .services-right {
+    width: 100%;
+  }
+
+  .service-list {
+    gap: 12px;
+    margin-top: 12px;
+    padding: 16px;
+    height: auto;
+    min-height: 84px;
+  }
+
+  .service-item {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .service-item h4 {
+    flex-shrink: 0;
+  }
+
+  .service-list h4 {
+    font-size: 20px;
+  }
+
+  .service-list p {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .service-list:hover h4 {
+    font-size: 20px;
+  }
+
+  .service-list:hover p {
+    font-size: 16px;
+  }
+
+  .service-list svg {
+    flex-shrink: 0;
+  }
 }
