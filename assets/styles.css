@@ -327,6 +327,7 @@ select {
     align-self: center;
     width: 100%;
     max-width: 560px;
+   
   }
 
   .why-workbridge .section-title {
@@ -349,6 +350,8 @@ select {
     text-align: center;
     max-width: none;
   }
+
+ 
 }
 
 .benefits {
@@ -387,6 +390,13 @@ select {
   color: #E64E37;
   text-decoration: none;
 }
+
+@media (max-width: 700px){
+  .why-workbridge-button{
+    margin-bottom: 16px;
+  }
+}
+
 
 .why-workbridge-button::after {
   content: "";
