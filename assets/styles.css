@@ -5,21 +5,21 @@
 }
 
 body {
-    font-family: inter, sans-serif;
+    font-family: DM Sans, sans-serif;
     background-color: #F6F3EE;
     color: #333;
     
 }
 
 .logo-container > p {
-    font-family: 'Bree serif', sans-serif;
+    font-family: 'Roboto', sans-serif;
     font-size: 24px;
     
     color: #E64E37;
     
 }
 .logo-container > p span {
-    font-family: 'Bree serif', sans-serif;
+    font-family: 'Roboto', sans-serif;
     font-size: 24px;
     
     color: #000;
@@ -86,8 +86,8 @@ ul{
     line-height: 1.15;
     font-weight: 600;
     margin-top: 16px;
-    width: 500px;
-    font-family: 'Bree serif', sans-serif;
+    width: 550px;
+    font-family: 'Roboto', sans-serif;
 
 }
 .hero-text span {
@@ -295,7 +295,7 @@ select {
   margin-top: 8px;
   margin-bottom: 16px;
   width: 701px;
-  font-family: 'Bree serif', sans-serif;
+  font-family: 'Roboto', sans-serif;
 }
 
 .section-title span {
@@ -311,6 +311,7 @@ select {
   line-height: 1.15;
   margin-bottom: 16px;
 }
+
 
 @media (max-width: 900px) {
   .why-workbridge-content {
@@ -437,7 +438,7 @@ select {
 }
 
 .badge-number {
-  font-family: 'Bree Serif', serif;
+  font-family: 'Roboto', serif;
   font-size: 88px;
   line-height: 1;
 }
@@ -446,13 +447,13 @@ select {
   font-size: 44px;
   font-weight: 400;
   line-height: 1;
-  font-family: 'Bree Serif', serif;
+  font-family: 'Roboto', serif;
 }
 
 .badge-label span {
   font-size: 20px;
   line-height: 1.2;
-  font-family: 'Bree Serif', serif;
+  font-family: 'Roboto', serif;
 }
 
 .experience-badge p {
@@ -480,6 +481,11 @@ select {
   font-weight: 600;
   color: #E64E37;
   text-decoration: none;
+  margin-top: 32px;
+}
+
+.view-services:hover{
+  
 }
 
 .service-list {
@@ -493,7 +499,7 @@ select {
   padding: 20px;
   height: 83px;
   cursor: pointer;
-  font-family: 'bree serif', sans-serif;
+  font-family: 'Roboto', sans-serif;
 }
 
 .service-item {
@@ -644,4 +650,50 @@ select {
   .service-list svg {
     flex-shrink: 0;
   }
+}
+
+
+
+.bridge { width: 100%; max-width: 440px; display: block; }
+
+/* starting states (only applied when JS is running) */
+.bridge--ready .pillar { transform-box: fill-box; transform-origin: top; transform: scaleY(0); }
+.bridge--ready .deck,
+.bridge--ready .arch,
+.bridge--ready .hanger { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.bridge--ready .label { opacity: 0; transform: translateY(6px); }
+.bridge--ready .dot,
+.bridge--ready .pulse { opacity: 0; }
+
+/* sequence */
+.bridge.in-view .pillar { animation: rise .5s ease-out forwards; }
+.bridge.in-view .deck   { animation: draw .9s ease-out .3s forwards; }
+.bridge.in-view .arch   { animation: draw 1.4s ease-in-out 1s forwards; }
+.bridge.in-view .hanger { animation: draw .5s ease-out forwards; animation-delay: calc(2.1s + var(--i) * .1s); }
+.bridge.in-view .label  { animation: fadeUp .6s ease-out 3s forwards; }
+
+/* idle loop: the two dots meet in the middle */
+.bridge.in-view .dot-b  { animation: meetRight 4s ease-in-out 3.6s infinite; }
+.bridge.in-view .dot-p  { animation: meetLeft 4s ease-in-out 3.6s infinite; }
+.bridge.in-view .pulse  { transform-box: fill-box; transform-origin: center; animation: ring 4s ease-out 3.6s infinite; }
+
+@keyframes rise   { to { transform: scaleY(1); } }
+@keyframes draw   { to { stroke-dashoffset: 0; } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes meetRight {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  55%, 70% { transform: translateX(180px); opacity: 1; }
+  85%, 100% { transform: translateX(180px); opacity: 0; }
+}
+@keyframes meetLeft {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  55%, 70% { transform: translateX(-180px); opacity: 1; }
+  85%, 100% { transform: translateX(-180px); opacity: 0; }
+}
+@keyframes ring {
+  0%, 54% { transform: scale(.4); opacity: 0; }
+  56% { opacity: .7; }
+  85%, 100% { transform: scale(3); opacity: 0; }
 }
