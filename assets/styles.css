@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-}
+ }
 
 body {
     font-family: DM Sans, sans-serif;
@@ -12,14 +12,14 @@ body {
 }
 
 .logo-container > p {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Bree serif', sans-serif;
     font-size: 24px;
     
     color: #E64E37;
     
 }
 .logo-container > p span {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Bree serif', sans-serif;
     font-size: 24px;
     
     color: #000;
@@ -61,7 +61,7 @@ ul{
   ul li a {
     text-decoration: none;
     color: #000;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
   }
 
@@ -87,7 +87,7 @@ ul{
     font-weight: 600;
     margin-top: 16px;
     width: 550px;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Bree serif', sans-serif;
 
 }
 .hero-text span {
@@ -264,7 +264,10 @@ select {
 
 
 .why-workbridge{
-  padding: 80px 40px;
+  padding-top: 60px;
+  padding-left: 40px;
+  padding-bottom: 40px;
+  padding-right: 40px;
     
 }
 
@@ -295,7 +298,7 @@ select {
   margin-top: 8px;
   margin-bottom: 16px;
   width: 701px;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Bree serif', sans-serif;
 }
 
 .section-title span {
@@ -365,7 +368,7 @@ select {
   gap: 10px;
   margin-bottom: 26px;
   font-family: 'Inter', sans-serif;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .benefits li::before {
@@ -438,7 +441,7 @@ select {
 }
 
 .badge-number {
-  font-family: 'Roboto', serif;
+  font-family: 'Bree serif', serif;
   font-size: 88px;
   line-height: 1;
 }
@@ -447,13 +450,13 @@ select {
   font-size: 44px;
   font-weight: 400;
   line-height: 1;
-  font-family: 'Roboto', serif;
+  font-family: 'Bree serif', serif;
 }
 
 .badge-label span {
   font-size: 20px;
   line-height: 1.2;
-  font-family: 'Roboto', serif;
+  font-family: 'Bree serif', serif;
 }
 
 .experience-badge p {
@@ -499,7 +502,7 @@ select {
   padding: 20px;
   height: 83px;
   cursor: pointer;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Bree serif', sans-serif;
 }
 
 .service-item {
@@ -551,7 +554,10 @@ select {
 .services{
   display: flex;  
   justify-content: space-between;
-  padding: 80px 40px;
+  padding-top: 60px;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-bottom: 40px;
   
 }
 
@@ -696,4 +702,284 @@ select {
   0%, 54% { transform: scale(.4); opacity: 0; }
   56% { opacity: .7; }
   85%, 100% { transform: scale(3); opacity: 0; }
+}
+
+.testimonies{
+    background-image:linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../assets/images/testimonies.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 789px;
+    padding-top: 160px;
+    padding-left: 40px;
+    padding-right: 40px;
+    
+}
+
+
+.suggestion{
+  background-color: #363636;
+  font-size: 16px;
+  font-style: italic;
+  width: 650px;
+  height: auto;
+  color: #fff;
+  padding: 20px;
+  border-left: 6px solid #E64E37;
+  
+}
+
+.testimonies-title {
+  font-size: 48px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  width: 701px;
+  font-family: 'Bree serif', sans-serif;
+  color: #fff;
+}
+
+.testimonies-title span {
+  color: #E64E37
+}
+
+@media (max-width: 1100px) {
+  .testimonies {
+    height: auto;
+    min-height: 789px;
+  }
+
+  .testimonies-left {
+    max-width: 100%;
+  }
+
+  .testimonies-title,
+  .suggestion {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .testimonies {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .testimonies-left {
+    width: 100%;
+  }
+
+  .quote {
+    max-width: 470px;
+  }
+}
+
+@media (max-width:700px){
+  .testimonies-title {
+  font-size: 32px;
+ 
+}
+
+}
+
+.o3ah2i {
+  fill: #E64E37;
+  d: path("M16 4c0-1.1.9-2 2-2s2 .9 2 2s-.9 2-2 2s-2-.9-2-2m4.78 3.58C19.93 7.21 19 7 18 7c-.67 0-1.31.1-1.92.28c.58.55.92 1.32.92 2.15V10h5v-.57c0-.81-.5-1.53-1.22-1.85M6 6c1.1 0 2-.9 2-2s-.9-2-2-2s-2 .9-2 2s.9 2 2 2m1.92 1.28C7.31 7.1 6.67 7 6 7c-1 0-1.93.21-2.78.58C2.5 7.9 2 8.62 2 9.43V10h5v-.57c0-.83.34-1.6.92-2.15M10 4c0-1.1.9-2 2-2s2 .9 2 2s-.9 2-2 2s-2-.9-2-2m6 6H8v-.57c0-.81.5-1.53 1.22-1.85C10.07 7.21 11 7 12 7s1.93.21 2.78.58C15.5 7.9 16 8.62 16 9.43zm-1 6c0-1.1.9-2 2-2s2 .9 2 2s-.9 2-2 2s-2-.9-2-2m6 6h-8v-.57c0-.81.5-1.53 1.22-1.85C15.07 19.21 16 19 17 19s1.93.21 2.78.58c.72.32 1.22 1.04 1.22 1.85zM5 16c0-1.1.9-2 2-2s2 .9 2 2s-.9 2-2 2s-2-.9-2-2m6 6H3v-.57c0-.81.5-1.53 1.22-1.85C5.07 19.21 6 19 7 19s1.93.21 2.78.58c.72.32 1.22 1.04 1.22 1.85zm1.75-9v-2h-1.5v2H9l3 3l3-3z");
+}
+
+.testimonies {
+  display: flex;
+  
+}
+
+.testimony{
+  display: flex;
+  margin-top: 16px;
+  gap: 32px;
+}
+
+.testimonies-badge {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.testimonies-badge p {
+  font-size: 20px;
+  color: #fff;
+  width: 225px;
+}
+
+
+.svg {
+  background-color: gray;
+  width: 60px;
+  height: 60px;
+  border-radius: 100%;
+  padding: 10px;
+}
+
+.quote {
+  background-color: #fff;
+  padding: 28px;
+  margin-top: 20px;
+  height: 388px;
+  width: 470px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+.quote-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #d9d9d9;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-text {
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 40px 0 0;
+}
+
+.client {
+  margin-top: 40px;
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #d9d9d9;
+}
+
+.client-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background-color: #d9d9d9;
+  border-radius: 100%;
+}
+
+.client-info h6 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.client-info p {
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.arrows {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  cursor: pointer;
+  padding: 0;
+}
+
+.arrow-prev {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+}
+
+.arrow-next {
+  width: 60px;
+  height: 60px;
+  background: #e64e37;
+  border: none;
+}
+
+
+@media (max-width: 700px) {
+  .testimonies {
+    height: auto;
+    min-height: 0;
+    padding: 56px 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .testimonies-left {
+    width: 100%;
+  }
+
+  .testimonies-title {
+    width: 100%;
+    max-width: none;
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .suggestion {
+    width: 100%;
+    max-width: none;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .testimony {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .testimonies-badge {
+    width: 100%;
+  }
+
+  .testimonies-badge p {
+    width: auto;
+    flex: 1;
+    font-size: 17px;
+  }
+
+  .quote {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin-top: 0;
+    padding: 20px;
+  }
+
+  .quote-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .quote-text {
+    margin-top: 24px;
+    line-height: 1.5;
+  }
+
+  .client {
+    margin-top: 24px;
+    padding-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .client-info {
+    flex: 1;
+  }
+
+  .arrows {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
