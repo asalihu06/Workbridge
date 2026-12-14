@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
  
   <link 
     rel="stylesheet"
@@ -20,12 +20,26 @@
     <p>WorkBridge <span>ltd</span></p>
   </div>
 
-  <div class="nav-items">
+  <div class="nav-items" id="primary-navigation">
     <ul>
       <li><a href="#">Home</a></li>
-      <li><a href="#">Services</a></li>
-      <li><a href="#">Training</a></li>
-      <li><a href="#">About</a></li>
+      <li class="has-dropdown">
+        <a href="#">Services</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Recruitment &amp; Staffing</a></li>
+          <li><a href="#">HR Consulting</a></li>
+          <li><a href="#">Payroll &amp; Compliance</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">Training</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Corporate Training</a></li>
+          <li><a href="#">Leadership Development</a></li>
+          <li><a href="#">Skills Workshops</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
       <li><a href="#">Contact</a></li>
     </ul>
   </div>
@@ -33,7 +47,62 @@
   <div class="buttons">
     <a href="#">Chat on WhatsApp</a>
   </div>
+
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 </header>
+<div class="page-transition" aria-hidden="true">
+  <span class="page-transition-spinner"></span>
+</div>
+<script>
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const header = document.querySelector('.header-section');
+  const navigation = document.getElementById('primary-navigation');
+
+  function setMenuOpen(isOpen) {
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    header.classList.toggle('menu-open', isOpen);
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+
+  const pageTransition = document.querySelector('.page-transition');
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        link.target && link.target !== '_self' || link.hasAttribute('download')) {
+      return;
+    }
+
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin ||
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search) {
+      return;
+    }
+
+    event.preventDefault();
+    pageTransition.classList.add('is-active');
+    window.setTimeout(() => window.location.assign(destination.href), 250);
+  });
+</script>
 <section class="hero-section">
   <div class="hero-content">
     <div class="hero-text-container">
@@ -392,6 +461,24 @@
       }
     }, { threshold: 0.4 });
     io.observe(bridge);
+  }
+
+  const revealSections = document.querySelectorAll('body > section, main > section');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealSections.forEach((section) => {
+      section.classList.add('scroll-reveal');
+      revealObserver.observe(section);
+    });
   }
 </script>
 </html>
