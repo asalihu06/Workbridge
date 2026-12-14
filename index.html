@@ -25,7 +25,8 @@
       <li><a href="#">Home</a></li>
       <li class="has-dropdown">
         <a href="#">Services</a>
-        <ul class="dropdown-menu">
+        <button class="submenu-toggle" type="button" aria-label="Toggle Services submenu" aria-expanded="false" aria-controls="services-submenu"></button>
+        <ul class="dropdown-menu" id="services-submenu">
           <li><a href="#">Recruitment &amp; Staffing</a></li>
           <li><a href="#">HR Consulting</a></li>
           <li><a href="#">Payroll &amp; Compliance</a></li>
@@ -33,7 +34,8 @@
       </li>
       <li class="has-dropdown">
         <a href="#">Training</a>
-        <ul class="dropdown-menu">
+        <button class="submenu-toggle" type="button" aria-label="Toggle Training submenu" aria-expanded="false" aria-controls="training-submenu"></button>
+        <ul class="dropdown-menu" id="training-submenu">
           <li><a href="#">Corporate Training</a></li>
           <li><a href="#">Leadership Development</a></li>
           <li><a href="#">Skills Workshops</a></li>
@@ -66,14 +68,37 @@
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     header.classList.toggle('menu-open', isOpen);
+
+    if (!isOpen) {
+      navigation.querySelectorAll('.submenu-toggle').forEach((toggle) => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.closest('.has-dropdown').classList.remove('is-open');
+      });
+    }
   }
 
   menuToggle.addEventListener('click', () => {
     setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
 
+  navigation.querySelectorAll('.submenu-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.closest('.has-dropdown').classList.toggle('is-open', !isOpen);
+    });
+  });
+
   navigation.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
+    link.addEventListener('click', (event) => {
+      if (window.matchMedia('(max-width: 700px)').matches &&
+          link.parentElement.classList.contains('has-dropdown')) {
+        event.preventDefault();
+        return;
+      }
+
+      setMenuOpen(false);
+    });
   });
 
   document.addEventListener('keydown', (event) => {
