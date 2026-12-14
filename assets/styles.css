@@ -1285,9 +1285,19 @@ select {
     max-width: 600px;
   }
 
+  .contact-left {
+    flex: 0 1 auto;
+  }
+
+  .contact .section-title {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .contact-description {
     width: 100%;
     max-width: none;
+    line-height: 1.5;
   }
 
   .map-container {
@@ -1304,6 +1314,11 @@ select {
 
   .contact .section-title {
     font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .contact-description {
+    font-size: 15px;
   }
 
   .contact-actions {
