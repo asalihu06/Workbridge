@@ -733,6 +733,22 @@ select {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.service-list-reveal-ready {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.service-list-reveal-ready.is-visible {
+  animation: service-card-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--service-card-delay) both;
+}
+
+@keyframes service-card-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .services-left > p{
   width: 540px;
   font-size: 16px;
