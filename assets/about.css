@@ -394,3 +394,72 @@
     padding: 8px;
   }
 }
+
+.team {
+  padding: 60px;
+  /* background-color: #fff; */
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .founders { 
+    display: flex;
+    flex-direction: column;
+  }
+
+}
+
+.team-desc{
+  background-color: #fff;
+  margin-top: -8px;
+  padding: 16px;
+  width: 350px;
+  
+}
+
+.founders {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+.team-wrapper img {
+  margin-top: 40px;
+  width: 350px;
+  height: 368px;
+}
+
+.ready-to-talk-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px;
+  align-items: center;
+  color: #fff;
+  background-color: #E64E37;
+  height: 323px;
+  
+}
+
+.request-cta {
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+
+}
+
+.ready-desc {
+  margin-top: 16px;
+}
+
+.about-footer {
+  background: #000;
+  color: #fff;
+  padding: 56px 24px 0;
+  font-size: 15px;
+  height: 330px;
+  
+}
+
+.ready-footer {
+  display: flex;
+}
